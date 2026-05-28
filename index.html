@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Proyecto Feria Rural Digital: documentacion tecnica, validacion, correccion y exposicion final de Semana 15." />
+    <title>Feria Rural Digital - Semana 15</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="hero-section text-white">
+      <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-light border-opacity-25 glass-nav" aria-label="Navegacion principal">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="#">
+            <i class="bi bi-flower1 me-2" aria-hidden="true"></i>
+            Feria Rural Digital
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegacion">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="#registro">Registro</a></li>
+              <li class="nav-item"><a class="nav-link" href="#registros">Registros</a></li>
+              <li class="nav-item"><a class="nav-link" href="#dashboard">Resumen</a></li>
+              <li class="nav-item"><a class="nav-link" href="#documentacion">Documentacion</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <section class="container py-5 py-lg-6">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="badge text-bg-light text-success mb-3">Semana 15 - Documentacion, validacion y exposicion</p>
+            <h1 class="display-4 fw-bold lh-1">Proyecto web validado, documentado y listo para exponer</h1>
+            <p class="lead mt-4">Feria Rural Digital registra visitantes interesados en una feria comunitaria, guarda datos con JSON Server, visualiza resultados y demuestra el proceso tecnico mediante bitacoras, evidencias y guion de exposicion.</p>
+            <div class="hero-meta d-flex gap-2 flex-wrap mt-4" aria-label="Datos del equipo">
+              <span><i class="bi bi-person-check" aria-hidden="true"></i> Juan Esteban Rendon Arroyave y Jeronimo Roman</span>
+              <span><i class="bi bi-clock" aria-hidden="true"></i> Grupo Mañana</span>
+              <span><i class="bi bi-calendar3" aria-hidden="true"></i> 28/05/2026</span>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mt-4">
+              <a href="#registro" class="btn btn-light btn-lg">Probar formulario</a>
+              <a href="#documentacion" class="btn btn-outline-light btn-lg">Ver tareas del taller</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <figure class="hero-photo-card shadow-lg mb-0">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85" alt="Paisaje rural con cultivos, usado como referencia visual de la Feria Rural Digital" />
+              <figcaption>
+                <strong>Entrega profesional:</strong> interfaz, validacion, JSON Server, bitacora y exposicion tecnica.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main id="contenido-principal">
+      <section class="container py-5" id="registro" aria-labelledby="titulo-registro">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <p class="section-kicker">Formulario validado</p>
+            <h2 class="fw-bold" id="titulo-registro">Registro de visitantes</h2>
+            <p class="text-muted">Completa el formulario y verifica que los datos se guarden correctamente en JSON Server. La aplicacion evita datos incompletos, telefonos invalidos, correos mal escritos y duplicados.</p>
+            <div class="alert alert-info small" role="alert">
+              Revisa la consola y la ruta <strong>http://localhost:3001/registros</strong> para comprobar el funcionamiento.
+            </div>
+            <div class="quality-list">
+              <span><i class="bi bi-shield-check" aria-hidden="true"></i> Validacion fuerte</span>
+              <span><i class="bi bi-database-check" aria-hidden="true"></i> Datos persistentes</span>
+              <span><i class="bi bi-universal-access" aria-hidden="true"></i> Accesibilidad basica</span>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form id="formRegistro" class="card shadow-sm border-0 form-card" novalidate>
+              <div class="card-body p-4 p-lg-5">
+                <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-3">
+                  <div>
+                    <h3 class="h4 mb-1">Datos del visitante</h3>
+                    <p class="text-muted mb-0 small">Los campos marcados son obligatorios.</p>
+                  </div>
+                  <span class="badge rounded-pill text-bg-success" id="modoFormulario">Nuevo registro</span>
+                </div>
+                <div id="mensajeFormulario" class="visually-hidden" aria-live="polite"></div>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input id="nombre" name="nombre" type="text" class="form-control" placeholder="Ejemplo: Ana Perez" autocomplete="name" />
+                    <div class="invalid-feedback" id="error-nombre"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="correo" class="form-label">Correo electronico</label>
+                    <input id="correo" name="correo" type="email" class="form-control" placeholder="ana@correo.com" autocomplete="email" />
+                    <div class="invalid-feedback" id="error-correo"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="telefono" class="form-label">Telefono</label>
+                    <input id="telefono" name="telefono" type="tel" class="form-control" placeholder="3001234567" autocomplete="tel" inputmode="numeric" maxlength="10" />
+                    <div class="form-text">Debe tener exactamente 10 digitos y empezar por 3.</div>
+                    <div class="invalid-feedback" id="error-telefono"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="municipio" class="form-label">Municipio o vereda</label>
+                    <input id="municipio" name="municipio" type="text" class="form-control" placeholder="Ejemplo: Santa Elena" autocomplete="address-level2" />
+                    <div class="invalid-feedback" id="error-municipio"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="interes" class="form-label">Interes principal</label>
+                    <select id="interes" name="interes" class="form-select">
+                      <option value="">Selecciona una opcion</option>
+                      <option value="Productos agricolas">Productos agricolas</option>
+                      <option value="Talleres comunitarios">Talleres comunitarios</option>
+                      <option value="Emprendimientos locales">Emprendimientos locales</option>
+                      <option value="Actividades escolares">Actividades escolares</option>
+                    </select>
+                    <div class="invalid-feedback" id="error-interes"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="origen" class="form-label">Origen del registro</label>
+                    <select id="origen" name="origen" class="form-select">
+                      <option value="Formulario web">Formulario web</option>
+                      <option value="Invitacion escolar">Invitacion escolar</option>
+                      <option value="Comunidad rural">Comunidad rural</option>
+                      <option value="Redes sociales">Redes sociales</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="comentario" class="form-label">Comentario</label>
+                    <textarea id="comentario" name="comentario" class="form-control" rows="4" placeholder="Escribe una necesidad, idea o pregunta"></textarea>
+                    <div class="form-text">El comentario debe tener minimo 15 caracteres.</div>
+                    <div class="invalid-feedback" id="error-comentario"></div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check consent-box">
+                      <input class="form-check-input" type="checkbox" value="si" id="consentimiento" name="consentimiento" />
+                      <label class="form-check-label" for="consentimiento">Confirmo que la informacion fue revisada antes de guardarla.</label>
+                      <div class="invalid-feedback" id="error-consentimiento"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 mt-4 flex-wrap">
+                  <button type="submit" class="btn btn-success btn-lg" id="btnGuardar">
+                    <i class="bi bi-send me-2" aria-hidden="true"></i>Guardar registro
+                  </button>
+                  <button type="reset" class="btn btn-outline-secondary btn-lg" id="btnLimpiar">Limpiar</button>
+                  <button type="button" class="btn btn-outline-danger btn-lg d-none" id="btnCancelarEdicion">Cancelar edicion</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="registros" aria-labelledby="titulo-registros">
+        <div class="panel-section rounded-4 p-4 p-lg-5">
+          <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-4">
+            <div>
+              <p class="section-kicker">Base local simulada</p>
+              <h2 class="fw-bold" id="titulo-registros">Registros guardados</h2>
+              <p class="text-muted mb-0">Estos datos se consultan desde JSON Server y se actualizan despues de cada accion.</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button class="btn btn-outline-success" id="btnRecargar">
+                <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Recargar
+              </button>
+              <button class="btn btn-outline-dark" id="btnExportarCsv">
+                <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>CSV
+              </button>
+              <button class="btn btn-outline-dark" id="btnExportarJson">
+                <i class="bi bi-filetype-json me-1" aria-hidden="true"></i>JSON
+              </button>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-7">
+              <label for="busqueda" class="form-label">Buscar registros</label>
+              <input id="busqueda" class="form-control" type="search" placeholder="Buscar por nombre, correo, municipio o comentario" />
+            </div>
+            <div class="col-md-5">
+              <label for="filtroInteres" class="form-label">Filtrar por interes</label>
+              <select id="filtroInteres" class="form-select">
+                <option value="">Todos los intereses</option>
+                <option value="Productos agricolas">Productos agricolas</option>
+                <option value="Talleres comunitarios">Talleres comunitarios</option>
+                <option value="Emprendimientos locales">Emprendimientos locales</option>
+                <option value="Actividades escolares">Actividades escolares</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive card shadow-sm border-0">
+            <table class="table table-hover align-middle mb-0">
+              <caption class="visually-hidden">Tabla de registros de visitantes</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Correo</th>
+                  <th scope="col">Telefono</th>
+                  <th scope="col">Municipio</th>
+                  <th scope="col">Interes</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaRegistros">
+                <tr><td colspan="7" class="text-center p-4">Cargando registros...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="dashboard" aria-labelledby="titulo-dashboard">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <span class="icon-circle"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+                <h2 class="h5 mt-3" id="titulo-dashboard">Total de registros</h2>
+                <p class="display-5 fw-bold text-success mb-0" id="totalRegistros">0</p>
+                <p class="text-muted small mb-0">Dato calculado desde la base local.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100 chart-card">
+              <div class="card-body">
+                <h2 class="h5">Intereses registrados</h2>
+                <p class="text-muted small">Grafico generado con Chart.js.</p>
+                <canvas id="graficoIntereses" height="120" aria-label="Grafico de intereses de visitantes" role="img"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container py-5" id="documentacion" aria-labelledby="titulo-documentacion">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <p class="section-kicker">Entrega academica</p>
+            <h2 class="fw-bold" id="titulo-documentacion">Tareas del taller</h2>
+            <p class="text-muted">Usa esta lista como guia rapida. La explicacion completa esta en README_ENTREGA.md y en la carpeta docs.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion shadow-sm" id="accordionTareas">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tarea1">1. Documentacion tecnica completa</button>
+                </h3>
+                <div id="tarea1" class="accordion-collapse collapse show" data-bs-parent="#accordionTareas">
+                  <div class="accordion-body">El archivo <code>README_ENTREGA.md</code> explica objetivo, tecnologias, instalacion, ejecucion, estructura, funcionalidades, pruebas y evidencias.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tarea2">2. Bitacora de validacion y correccion</button>
+                </h3>
+                <div id="tarea2" class="accordion-collapse collapse" data-bs-parent="#accordionTareas">
+                  <div class="accordion-body">La bitacora incluye pruebas de formulario vacio, correo, telefono, comentario, duplicados, guardado, tabla, grafico, consola y responsive.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tarea3">3. Exposicion tecnica preparada</button>
+                </h3>
+                <div id="tarea3" class="accordion-collapse collapse" data-bs-parent="#accordionTareas">
+                  <div class="accordion-body">El guion de exposicion permite explicar el problema, las tecnologias, la demostracion, las pruebas, las correcciones y las mejoras futuras.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tarea4">4. Evidencias organizadas</button>
+                </h3>
+                <div id="tarea4" class="accordion-collapse collapse" data-bs-parent="#accordionTareas">
+                  <div class="accordion-body">La carpeta <code>evidencias/</code> contiene instrucciones precisas para agregar capturas de consola, pruebas, responsive, antes/despues y exposicion.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-4 bg-dark text-white">
+      <div class="container d-flex justify-content-between gap-3 flex-wrap">
+        <p class="mb-0">Semana 15 - Taller practico</p>
+        <p class="mb-0">Juan Esteban Rendon Arroyave y Jeronimo Roman - Grupo Mañana</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "registros": [
+    {
+      "id": 1,
+      "nombre": "Laura Martinez",
+      "correo": "laura.martinez@feriarural.test",
+      "telefono": "3001234567",
+      "municipio": "Santa Elena",
+      "interes": "Productos agricolas",
+      "comentario": "Deseo conocer los productos disponibles en la feria rural.",
+      "fecha": "2026-05-28T10:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "nombre": "Carlos Rios",
+      "correo": "carlos.rios@feriarural.test",
+      "telefono": "3112223344",
+      "municipio": "San Cristobal",
+      "interes": "Talleres comunitarios",
+      "comentario": "Me interesa participar en talleres de tecnologia para la comunidad.",
+      "fecha": "2026-05-28T11:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "nombre": "Marta Gomez",
+      "correo": "marta.gomez@feriarural.test",
+      "telefono": "3225556677",
+      "municipio": "Palmitas",
+      "interes": "Emprendimientos locales",
+      "comentario": "Quiero ver oportunidades para mostrar productos de mi familia.",
+      "fecha": "2026-05-28T12:05:00.000Z"
+    },
+    {
+      "nombre": "laura gomez",
+      "correo": "estudiante@correo.com",
+      "telefono": "3578645515",
+      "municipio": "santa elena",
+      "interes": "Productos agricolas",
+      "origen": "Invitacion escolar",
+      "comentario": "juemareuuuuuuuuuuuu",
+      "fecha": "2026-05-28T23:51:33.169Z",
+      "actualizadoEn": null,
+      "id": 4
+    }
+  ]
+}
